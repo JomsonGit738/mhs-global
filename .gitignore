@@ -12,6 +12,10 @@
 # production
 /build
 
+# cloudflare workers
+.wrangler
+.dev.vars
+
 # misc
 .DS_Store
 .env.local
