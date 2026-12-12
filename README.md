@@ -61,9 +61,22 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/m
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The site is hosted on Cloudflare Workers with Static Assets. The Worker serves the
+static files from the `build` folder, so no server code is needed.
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Local check: `npx wrangler dev` (or `npm run preview`)
+
+`wrangler.jsonc` holds the Worker configuration: the asset directory is `./build`
+and unknown paths return the app shell (single-page application mode).
+
+Auto-deploys: Cloudflare Workers Builds deploys the `production` branch. Set the
+Worker's build command to `npm run build` and its deploy command to
+`npx wrangler deploy`. Set `REACT_APP_SCRIPT_URL` as a build variable if the
+Google Apps Script endpoint must be overridden.
 
 ### `npm run build` fails to minify
 
