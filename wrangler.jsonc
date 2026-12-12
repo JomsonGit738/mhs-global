@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mhs-global",
+  "compatibility_date": "2026-07-19",
+  // Custom domains are attached from the Cloudflare dashboard after testing on workers.dev.
+  // DOMAIN placeholder: example.com (add "routes" here later, for example:
+  // "routes": [{ "pattern": "example.com", "custom_domain": true }]).
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": true }
+}
